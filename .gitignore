@@ -43,3 +43,6 @@ access_token
 .idea/
 .DS_Store
 Thumbs.db
+
+# 本機工具設定（含本機絕對路徑，不進公開 repo）
+.codex/
