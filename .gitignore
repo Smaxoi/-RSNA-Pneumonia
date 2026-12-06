@@ -46,3 +46,6 @@ Thumbs.db
 
 # 本機工具設定（含本機絕對路徑，不進公開 repo）
 .codex/
+
+# Claude Code 本機設定（含個人權限規則，不進公開 repo）
+.claude/settings.local.json
