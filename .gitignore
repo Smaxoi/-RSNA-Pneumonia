@@ -19,7 +19,7 @@ submission*.csv
 
 # 但 Week 12 簡報要用的這幾份要進 git：五個人都要拿得到同一份圖，
 # 而且簡報上的數字必須對得上這份摘要。總共約 2.3 MB。
-!reports/figures/0[1-6]_*.png
+!reports/figures/0[1-7]_*.png
 !reports/eda_summary.txt
 
 # 五個人的 Round 0 回報行也要進 git——一致性檢查的原始證據，
