@@ -119,7 +119,14 @@ def round0_table(rows):
         print("- ⚠️ {} 的回報行是**舊門檻（修好之前）跑的**，固定門檻 0.0000 且沒有掃描值。"
               .format("、".join(r["name"] for r in stale)))
         print("  那個 0.0000 是門檻高過 maxconf 造成的，不是成績，**不列入下面的比較**。")
-        print("  請他們重跑評分那格與門檻掃描（不用重新訓練）。")
+        # 已經重算過的人，舊的那筆只是留著當紀錄，不要再叫他重跑一次
+        fresh_names = {r["name"] for r in fresh}
+        pending = sorted({r["name"] for r in stale} - fresh_names)
+        redone = sorted({r["name"] for r in stale} & fresh_names)
+        if redone:
+            print("  {} 已經重算並補上新的一筆，舊的那筆留著當紀錄。".format("、".join(redone)))
+        if pending:
+            print("  請 {} 重跑評分那格與門檻掃描（不用重新訓練）。".format("、".join(pending)))
 
     # 同一個人用同一個設定跑兩次 -> 那是在量雜訊，不是不一致。
     # 這個數字很重要：它決定了多大的差距才算「真的有差」。
