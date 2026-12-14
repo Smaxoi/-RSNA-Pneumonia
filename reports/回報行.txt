@@ -10,3 +10,8 @@
 [施柏丞] round0 yolov8n imgsz=512 ep=10 seed=42 -> mAP@conf0.1=0.1592 best=0.1870(conf=0.05,shrink=1.0) checksum=2f22fdec3b1c  // 12/07 門檻改 0.10 重算，沒有重新訓練；maxconf 未回報（圖上落在 0.175~0.20 之間）
 [楊鑫] round0 yolov8n imgsz=512 ep=10 mosaic=1.0 batch=16 seed=42 -> mAP@conf0.1=0.1722 best=0.1902(conf=0.08,shrink=1.0) maxconf=0.211 checksum=2f22fdec3b1c
 [楊鑫] round1 yolov8n imgsz=512 ep=10 mosaic=1.0 batch=16 seed=42 -> mAP@conf0.1=0.1705 best=0.1816(conf=0.06,shrink=1.0) maxconf=0.214 checksum=2f22fdec3b1c//加入 CLAHE（clipLimit=2.0、tileGridSize=8×8）後，固定門檻 mAP 由 0.1722 降至 0.1705，最佳 mAP 由 0.1902 降至 0.1816，顯示本次實驗中 CLAHE 並未帶來偵測效能提升。
+[彭明山] round0 yolov8n imgsz=512 ep=10 mosaic=1.0 batch=16 seed=42 -> mAP@conf0.1=0.1814 best=0.1890(conf=0.07,shrink=1.0) maxconf=0.186 checksum=2f22fdec3b1c  // submission 同一次執行，畫框率 24.5%，boxes=1167，lb=未上傳（全組已有林明和那份，第 3 項不需要每人一份）
+# 林明和 12/08 原句（舊版 notebook 的印法，`val mAP=` 其實是掃描後的 best，不是固定門檻；
+#  留著當紀錄，用下面那行進表）：
+# [林明和] submission yolov8n imgsz=512 ep=10 seed=42 -> val mAP=0.1960(conf=0.08,shrink=1.0) boxes=942 畫框率=21.0% checksum=2f22fdec3b1c lb=???
+[林明和] round0 yolov8n imgsz=512 ep=10 seed=42 -> best=0.1960(conf=0.08,shrink=1.0) checksum=2f22fdec3b1c  // 跑 submission notebook（12/08 回報）；舊版只印 best，沒有固定門檻與 maxconf；畫框率 21.0%，boxes=942，lb=0.09665（12/07 由 air005831=林明和 上傳，約 294/344 名；是否與本行同一次執行未向他確認）
